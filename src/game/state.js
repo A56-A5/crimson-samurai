@@ -1,0 +1,17 @@
+/* combat in 3D */
+let mode='demo',step=0,walked=0,duo=false,over=0,freeze=0,shake=0,yaw=.7,off=.7,drag=null;
+const set=(f,s,d=0)=>{f.state=s;f.t=0;f.dur=d};
+function spawn(f,x,z,type,hp){const T=TYPES[type]||{};
+  Object.assign(f,{x,z,px:x,pz:z,hp:hp||T.hp||100,max:T.hp||100,sta:100,fx:f.kind?-1:1,fz:0,combo:0,cut:0,queued:false,blockAt:0,aiT:0,ai:null,peer:null,
+    skin:type,head:T.head||0,col:T.col||['#a9121f','#640a1a','#d3333a'],size:T.size||1,boss:!!T.boss,bow:!!T.bow,spd:T.spd||4,dmg:T.dmg||14});
+  if(!f.kind)f.max=100;set(f,'idle')}
+function reset(){over=0;clearArrows();
+  if(mode==='wave'){applyMap();setTime(now)}
+  if(mode==='wave'){const list=WAVES[wave],h=F[0];
+    if(!wave)spawn(h,-3,0,'hero');else spawn(h,h.x,h.z,'hero',Math.min(100,h.hp+50));
+    live=1+list.length;list.forEach((k,i)=>spawn(F[i+1],7-i%2*2,(i-(list.length-1)/2)*4,k));
+    say(list[0]==='warlord'?'The warlord':MAPS[arena].name,1400)}
+  else if(mode==='online'){live=1;spawn(F[0],Math.random()*12-6,Math.random()*12-6,'hero')}
+  else{live=2;spawn(F[0],-3,0,'hero');spawn(F[1],3,0,mode==='tut'||duo?'ronin':SKINS[Math.random()*4|0],100);say('Round '+(F[0].wins+F[1].wins+1),1200)}
+  setTimeout(()=>sfx('draw'),300)}
+let msgT;function say(t,ms){if(mode==='demo')return;const m=$('msg');m.textContent=t;m.className='';void m.offsetWidth;m.className='pop';clearTimeout(msgT);msgT=setTimeout(()=>m.textContent='',ms)}
