@@ -4,6 +4,7 @@
 - `assets/audio/sfx/` (except dash): cut from a "Katana Sword Sound Effects" video supplied by the project owner.
 - `dash_01.wav`: generated for this project.
 - Three.js: MIT, see `vendor/THREE-LICENSE.txt`.
+- PeerJS: MIT, see `vendor/PEERJS-LICENSE.txt`.
 
 **No licence for the music or katana sounds has been confirmed. Get permission, or replace them, before publishing this repository or the game.**
 

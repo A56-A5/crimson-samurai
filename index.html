@@ -20,6 +20,7 @@
 <p id="result"></p>
 <div data-p="main"><button data-go="play">Play</button><button data-mode="tut">Tutorial</button><button data-go="settings">Settings</button></div>
 <div data-p="play" hidden><button data-mode="online">Online</button><button data-go="offline">Offline</button><button data-go="main">Back</button></div>
+<div data-p="lobby" hidden><button id="create">Create room</button><label>Code<input id="code" maxlength="5" size="7" autocomplete="off" spellcheck="false"></label><button id="join">Join room</button><button data-go="play">Back</button></div>
 <div data-p="offline" hidden><button data-mode="wave">Boss rush</button><button data-mode="play">Fight computer 1v1</button><button data-mode="two">Two players</button><button data-go="play">Back</button></div>
 <div data-p="settings" hidden>
 <label>Time of day<select id="time"><option value="random">Random</option><option value="day">Day</option><option value="evening">Evening</option><option value="night">Night</option></select></label>
@@ -48,7 +49,8 @@
 <script src="src/game/tutorial.js"></script>
 <script src="src/ui/menu.js"></script>
 <script src="src/game/projectiles.js"></script>
-<script src="src/net/local-room.js"></script>
+<script src="vendor/peerjs.min.js"></script>
+<script src="src/net/peer-room.js"></script>
 <script src="src/net/online.js"></script>
 <script src="src/game/combat.js"></script>
 <script src="src/game/ai.js"></script>
