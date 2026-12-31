@@ -16,5 +16,5 @@ Commits are authored as alvivinod16 <alvivinod16@gmail.com>. They group the fini
 
 Create an empty private repository, then:
 
-    git remote add origin git@github.com:<you>/crimson-samurais.git
+    git remote add origin git@github.com:<you>/crimson-samurai.git
     git push -u origin main

@@ -1,6 +1,6 @@
 /* peer-to-peer room over WebRTC (PeerJS). The host relays between guests, up to four players.
    Same shape as the claude.ai room: peers() and presence(). */
-const PREFIX='crimson-samurais-',MAX_GUESTS=3;
+const PREFIX='crimson-samurai-',MAX_GUESTS=3;
 function peerRoom(code,hosting,onLost){return new Promise((resolve,reject)=>{
   const options=window.PEER_OPTIONS||{},peer=hosting?new Peer(PREFIX+code,options):new Peer(options);
   const others=new Map(),links=new Set(),mine={};let done=false,closed=false;

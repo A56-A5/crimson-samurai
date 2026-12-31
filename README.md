@@ -1,4 +1,4 @@
-# Crimson Samurais
+# Crimson Samurai
 
 A pixel-art katana fighter. Hand-drawn 2D samurai duel inside 3D voxel arenas.
 

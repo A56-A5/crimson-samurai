@@ -8,4 +8,4 @@ createServer(async(q,r)=>{
   try{const p=normalize(decodeURIComponent(q.url.split('?')[0])),file=join(root,p==='/'?'index.html':p);
     const data=await readFile(file);r.writeHead(200,{'content-type':type[extname(file)]||'application/octet-stream'});r.end(data)}
   catch{r.writeHead(404);r.end('not found')}
-}).listen(port,()=>console.log(`Crimson Samurais: http://localhost:${port}`));
+}).listen(port,()=>console.log(`Crimson Samurai: http://localhost:${port}`));
