@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Crimson Samurais</title>
+<meta name="claude:search" content="A 1v1 samurai sword fighting game with katana combat. Animated 2D pixel fighters duel in a voxel arena with red maple trees and pale grass, against the computer or a second player on one keyboard.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Pixelify+Sans:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="src/styles/main.css">
+</head>
+<body>
+<div id="hud"></div>
+<div id="msg"></div>
+<div id="touch">
+<div style="display:grid;grid-template-columns:repeat(3,60px)"><span></span><button data-k="KeyW">▲</button><span></span><button data-k="KeyA">◀</button><button data-k="KeyS">▼</button><button data-k="KeyD">▶</button></div>
+<div><button data-k="KeyK">Block</button><button data-k="KeyL">Dash</button><button data-k="KeyJ">Slash</button></div>
+</div>
+<div id="menu">
+<h1>Crimson<br>Samurais</h1>
+<p id="result"></p>
+<div data-p="main"><button data-go="play">Play</button><button data-mode="tut">Tutorial</button><button data-go="settings">Settings</button></div>
+<div data-p="play" hidden><button data-mode="online">Online</button><button data-go="offline">Offline</button><button data-go="main">Back</button></div>
+<div data-p="offline" hidden><button data-mode="wave">Boss rush</button><button data-mode="play">Fight computer 1v1</button><button data-mode="two">Two players</button><button data-go="play">Back</button></div>
+<div data-p="settings" hidden>
+<label>Time of day<select id="time"><option value="random">Random</option><option value="day">Day</option><option value="evening">Evening</option><option value="night">Night</option></select></label>
+<label>Map<select id="map"><option value="random">Random</option><option value="meadow">Crimson Meadow</option><option value="snow">Snow Shrine</option><option value="bamboo">Bamboo Grove</option><option value="lake">Mirror Lake</option></select></label>
+<label>Music<input id="mvol" type="range" min="0" max="1" step=".05"></label>
+<label>Sound effects<input id="svol" type="range" min="0" max="1" step=".05"></label>
+<button id="done">Back</button></div>
+<div data-p="pause" hidden><button id="resume">Resume</button><button data-go="settings">Settings</button><button id="leave">Quit to menu</button></div>
+</div>
+<div id="bars"></div>
+<div id="guide" hidden></div>
+<button id="quit" hidden>Pause</button>
+<script src="vendor/three.min.js"></script>
+<script src="src/render/renderer.js"></script>
+<script src="src/world/voxels.js"></script>
+<script src="src/world/maps.js"></script>
+<script src="src/sprites/sprites.js"></script>
+<script src="src/entities/death.js"></script>
+<script src="src/entities/fighter.js"></script>
+<script src="src/entities/katana.js"></script>
+<script src="src/core/input.js"></script>
+<script src="src/audio/sfx.js"></script>
+<script src="src/audio/music.js"></script>
+<script src="src/world/time-of-day.js"></script>
+<script src="src/game/state.js"></script>
+<script src="src/game/tutorial.js"></script>
+<script src="src/ui/menu.js"></script>
+<script src="src/game/projectiles.js"></script>
+<script src="src/net/local-room.js"></script>
+<script src="src/net/online.js"></script>
+<script src="src/game/combat.js"></script>
+<script src="src/game/ai.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
