@@ -4,7 +4,8 @@
   "private": true,
   "scripts": {
     "start": "node tools/serve.mjs",
-    "sprites": "node tools/build-sprites.mjs"
+    "sprites": "node tools/build-sprites.mjs",
+    "gif": "node tools/record-gif.mjs"
   },
   "devDependencies": {
     "playwright": "^1.47.0"

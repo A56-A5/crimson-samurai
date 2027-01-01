@@ -37,6 +37,7 @@ function facing(g,f,t,C,px,line,poly){
   return arc?{gx:cx,gy:sy+8,from:(f.cut===1)?.6:-2.2,to:(f.cut===1)?-2.3:2.3*1}:null;
 }
 function paint(g,f,t){
+  if(f.skin==='genkai'||f.skin==='tsukiko'){paintBoss(g,f,t);return}
   g.clearRect(0,0,96,72);
   const C={m:f.col[0],d:f.col[1],h:f.col[2],k:'#180c14',j:'#43304a',s:'#e8b48e',S:'#b97c66',g:'#e3b354',e:'#e9dccb'};
   const px=(x,y,c,w=1,h=1)=>{g.fillStyle=C[c]||c;g.fillRect(Math.round(x),Math.round(y),w,h)};
@@ -89,6 +90,10 @@ function paint(g,f,t){
     else if(!on(i-384)||!on(i+4))for(let k=0;k<3;k++)a[i+k]=Math.min(255,o[i+k]*1.15+22)}
   g.putImageData(im,0,0);
   if(f.view==='side')f.hand=[gx,gy];
+  if(f.skin==='archer'){const [hx,hy]=f.hand,drawn=f.state==='wind',dir=f.view==='back'?-1:1,top=[hx-2*dir,hy-17],bot=[hx-2*dir,hy+13];
+    for(let i=0;i<=30;i++){const k=i/30,bow=Math.sin(k*3.14159)*6;px(top[0]+bow*dir,top[1]+30*k,k>.42&&k<.58?'#e3b354':'#5a2d18',2,1)}
+    const pull=drawn?[hx-9*dir,hy]:[hx-2*dir,hy-2];line(...top,...pull,'#f4efe2');line(...pull,...bot,'#f4efe2');
+    if(drawn){line(...pull,hx+11*dir,hy,'#3a1a12');px(hx+11*dir,hy-1,'#cfd8e6',3,3)}px(hx+3*dir,hy-2,'s',3,4)}
 }
 /* what makes each fighter look different, drawn over the body */
 function gear(f,px,line,poly){const [x,y]=f.neck,k=f.skin;
@@ -96,7 +101,6 @@ function gear(f,px,line,poly){const [x,y]=f.neck,k=f.skin;
   if(k==='shinobi'){poly('#10142b',[x-8,y],[x-7,y-10],[x-2,y-14],[x+4,y-13],[x+7,y-8],[x+7,y]);px(x-1,y-7,'#e8b48e',8,2);px(x+4,y-7,'#10142b',1,2);line(x-6,y-10,x+5,y-10,'#f0a22c');line(x-7,y+9,x+6,y+3,'#f0a22c')}
   if(k==='guard'){line(x-9,y+14,x-13,y-22,'#c23a3a',2);poly('#b8324a',[x-12,y-22],[x-2,y-20],[x-2,y-8],[x-11,y-9]);px(x-9,y-18,'#f2e3c4',4,4)}
   if(k==='warlord')for(const d of [-1,1]){line(x+d*4,y-11,x+d*13,y-19,'#f0c24f',2);line(x+d*13,y-19,x+d*11,y-24,'#f0c24f',1)}
-  if(k==='archer'){line(x-7,y-10,x+7,y-10,'#f4efe2',2);line(x-10,y+16,x-14,y,'#5a3320',4);for(let i=0;i<3;i++)line(x-14+i*2,y,x-16+i*2,y-7,'#e9dccb');
-    const hx=x+15,pull=f.state==='wind'?9:1;for(let i=-20;i<=20;i++)px(hx+Math.round(6-i*i/55),y+10+i,'#4a1d12',2,1);
-    line(hx-1,y-10,hx-pull,y+10,'#e9dccb');line(hx-pull,y+10,hx-1,y+30,'#e9dccb');if(f.state==='wind'){line(hx-pull,y+10,hx+11,y+10,'#e9dccb');px(hx+11,y+9,'#8c97ab',3,3)}}
+  if(k==='archer'){line(x-10,y+16,x-14,y,'#5a3320',4);for(let i=0;i<3;i++)line(x-14+i*2,y,x-16+i*2,y-5,'#c9a06a');
+}
 }
