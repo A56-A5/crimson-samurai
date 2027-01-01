@@ -15,7 +15,7 @@ const MEMORIES=['A training sword, cut with two names: yours and hers.','A torn 
   'A child’s drawing of four fighters under one roof.','Prayer beads, one scorched black.','Genkai’s ledger: “Rice for the temple. Medicine for S.”',
   'A hair ribbon, tied to a bamboo stalk to mark the way.','A note in her hand: “If you reach the lanterns, you are not too late.”','Your master’s seal, broken in two.'];
 const BOSS_LINES={warlord:'“Turn back. I could not stop it then. I can stop you now.”',genkai:'“I gave my word. No one reaches him. Not even his own student.”',tsukiko:'“You took your time. Draw.”'};
-let save={cp:0,lit:[0],slain:[],seen:[]},here=-1,fallen=new Set(),flasks=3,bossAwake=false,flaskWait=0,talk=[],spot=null,introduced=new Set();
+let save={cp:0,lit:[0],slain:[],seen:[]},here=-1,fallen=new Set(),bossAwake=false,talk=[],spot=null,introduced=new Set();
 const floors=scene.children.filter(o=>o.isMesh&&o.geometry.parameters&&o.geometry.parameters.width===200);
 const loadSave=()=>{try{return JSON.parse(localStorage.getItem('story2'))}catch(e){return null}};
 const store=()=>{try{localStorage.setItem('story2',JSON.stringify(save))}catch(e){}};
@@ -78,8 +78,7 @@ function storyTick(dt){
     if(close(slot(here)))spot=['shrine',save.lit.includes(here)?'Rest at shrine':'Light the shrine'];else if(who)spot=['talk','Talk',who];else if(note)spot=['memory','Read']}
   const btn=$('interact'),talking=!$('talk').hidden;btn.hidden=!spot&&!talking;btn.textContent=(talking?'Next':spot?spot[1]:'')+(touch?'':` (${label(binds.rest)})`);
   if(hit.KeyF){if(talking)nextLine();else if(spot){if(spot[0]==='shrine')rest();if(spot[0]==='talk'){const p=spot[2],d=(PEOPLE[p.i]||[])[p.k];if(d)speak(d[0],d.slice(1))}if(spot[0]==='memory')speak('Memory',[MEMORIES[here]])}}
-  flaskWait-=dt;$('flask').hidden=false;$('flask').textContent=`Flask ×${flasks}`+(touch?'':` (${label(binds.heal)})`);
-  if(hit.KeyR&&flasks&&flaskWait<=0&&h.state!=='dead'&&h.hp<h.max){flasks--;flaskWait=1;h.hp=Math.min(h.max,h.hp+55);sfx('good');say('Healed',500)}
+  flaskTick(dt);
   for(const f of floors){f.position.x=h.x;f.position.z=h.z}
   const a=TIMES[now].at;sun.position.set(h.x+a[0],a[1],h.z+a[2]);sun.target.position.set(h.x,0,h.z);if(!sun.target.parent)scene.add(sun.target);sun.target.updateMatrixWorld();
   for(const q of petals){if(Math.abs(q.position.x-h.x)>15)q.position.x=h.x+rnd(-15,15);if(Math.abs(q.position.z-h.z)>15)q.position.z=h.z+rnd(-15,15)}

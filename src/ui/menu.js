@@ -4,6 +4,7 @@ function show(name){if(name==='story')refreshStory();pane=name;for(const d of do
 function landscape(){if(!touch)return;const el=document.documentElement;if(el.requestFullscreen)el.requestFullscreen().then(()=>screen.orientation.lock('landscape')).catch(()=>{})}
 function go(m){if(m!=='demo')landscape();duo=false;mode=m;demoT=0;paused=false;wave=0;if(mode!=='story')storyLeave();off=.7;F[0].wins=F[1].wins=0;
   if(mode!=='demo')unlock();const demo=mode==='demo';$('menu').hidden=!demo;$('hud').hidden=demo;$('quit').hidden=demo;$('guide').hidden=!(mode==='tut'||mode==='online');
+  $('flask').hidden=mode!=='story'&&mode!=='wave'&&mode!=='online';
   $('touch').style.visibility=demo?'hidden':'';if(demo)show('main');applyMap();applyTime();music();
   $('msg').textContent='';document.activeElement.blur();for(const k in keys)keys[k]=0;step=walked=0;if(mode==='story'){$('hud').hidden=false;storyStart()}else reset();
   if(mode==='tut'){say('Tutorial',900);guide()}if(mode==='online')join();else if(room){room.presence({o:null});if(room.close){room.close();room=joining=null}}}

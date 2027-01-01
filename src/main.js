@@ -15,7 +15,7 @@ function loop(ms){requestAnimationFrame(loop);
       for(const e of foes){const c=over||e.state==='dead'?idle:mode==='tut'?dummy(e,a):computer(e,a,dt);
         if(mode==='wave'&&c.atk&&!e.boss&&!e.bow){if(busy)c.atk=false;busy=true}update(e,a,c,sdt)}
       for(const e of alive)for(const o of alive)if(e!==o){const dx=e.x-o.x,dz=e.z-o.z,d=Math.hypot(dx,dz)||.1;if(d<1.8){e.x+=dx/d*dt*3;e.z+=dz/d*dt*3}}}
-    moveArrows(sdt);bossTick(sdt);if(quest)storyTick(dt);if(mode==='demo'&&(demoT+=dt)>16){demoT=0;applyMap();applyTime();reset()}if(mode==='tut')lesson(px,pz);
+    moveArrows(sdt);bossTick(sdt);if(quest)storyTick(dt);else if(mode==='wave'||mode==='online')flaskTick(sdt);if(mode==='demo'&&(demoT+=dt)>16){demoT=0;applyMap();applyTime();reset()}if(mode==='tut')lesson(px,pz);
     for(const k in hit)delete hit[k];
     if(over&&(over-=dt)<=0){
       const end=txt=>{go('demo');$('result').textContent=txt};
