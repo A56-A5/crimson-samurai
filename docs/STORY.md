@@ -1,7 +1,7 @@
 # Story mode status
 
 ## The tale
-The school burned in one night. Three who had sworn to guard it stood aside: the Warlord, Abbot Genkai and Tsukiko. Master Soun is missing.
+The school burned in one night. Three who had sworn to guard it stood aside: Kurogane, Tetsugan Osho and Tsukiko. Master Soun is missing.
 
 ## Done
 - Nine hand-drawn areas: burned school, village, fort, frozen river, pilgrim town, temple, bamboo maze, lantern street, moon terrace.

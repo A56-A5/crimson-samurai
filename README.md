@@ -10,7 +10,7 @@ A pixel-art katana fighter: 2D samurai duelling inside 3D voxel worlds.
 
 - **Story mode**: a journey through nine areas in three regions, with a shrine to rest at in each. Enemies attack once they see you. Three bosses stand in the way.
 - **Boss rush**: seven waves back to back.
-- **Boss battle**: fight the Warlord, Abbot Genkai or Tsukiko on their own.
+- **Boss battle**: fight Kurogane, Tetsugan Osho or Tsukiko on their own.
 - **Duel**: choose your enemy, first to two rounds.
 - **Online**: up to four players in one arena, joined by room code.
 - **Tutorial**: learn to slash, combo, dash and parry.
@@ -24,9 +24,9 @@ A pixel-art katana fighter: 2D samurai duelling inside 3D voxel worlds.
 | Shinobi | Rushes, circles and dashes behind you |
 | Banner Guard | Holds block, so break the guard |
 | Archer | Keeps away and shoots |
-| **The Warlord** | Charges, spins and shakes the ground |
-| **Abbot Genkai** | Leaps, quakes and bursts with fire |
-| **Tsukiko, Moon Blade** | Vanishes, dashes and throws crescents |
+| **Kurogane** | Charges, spins and shakes the ground |
+| **Tetsugan Osho** | Leaps, quakes and bursts with fire |
+| **Tsukikage Tsukiko** | Vanishes, dashes and throws crescents |
 
 ## Features
 
