@@ -16,7 +16,7 @@ window.assetURL=p=>ASSETS[p]?'data:image/png;base64,'+ASSETS[p]:p;</script>'''
 html=re.sub(r'<link rel="(icon|apple-touch-icon)"[^>]*>\n','',html)
 html=html.replace('<link rel="stylesheet" href="src/styles/main.css">','<style>'+(R/'src/styles/main.css').read_text()+'</style>')
 html=html.replace('<script src="vendor/three.min.js"></script>','<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>\n'+shim)
-html=html.replace('<script src="vendor/peerjs.min.js"></script>\n','')
+html=html.replace('<script src="vendor/peerjs.min.js"></script>','<script>\n'+(R/'vendor/peerjs.min.js').read_text().replace('</script','<\\/script')+'\n</script>')
 html=re.sub(r'<script src="(src/[^"]+)"></script>',lambda m:'<script>\n'+(R/m[1]).read_text()+'</script>',html)
 (R/'dist').mkdir(exist_ok=True);(R/'dist/crimson-samurai.html').write_text(html)
 print(len(html)/1e6,'MB')
