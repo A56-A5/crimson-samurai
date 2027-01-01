@@ -2,10 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="assets/icons/favicon-512.png">
+<link rel="apple-touch-icon" href="assets/icons/favicon-180.png">
+<link rel="icon" type="image/png" sizes="512x512" href="favicon.png">
 <title>Crimson Samurai</title>
-<meta name="claude:search" content="A 1v1 samurai sword fighting game with katana combat. Animated 2D pixel fighters duel in a voxel arena with red maple trees and pale grass, against the computer or a second player on one keyboard.">
+<meta name="claude:search" content="A 1v1 samurai sword fighting game with katana combat. Animated 2D pixel fighters duel in a voxel arena with red maple trees and pale grass, against computer enemies, bosses or other players online.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="icon" href="favicon.png" type="image/png">
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Pixelify+Sans:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="src/styles/main.css">
 </head>
@@ -13,25 +16,39 @@
 <div id="hud"></div>
 <div id="msg"></div>
 <div id="touch">
-<div style="display:grid;grid-template-columns:repeat(3,60px)"><span></span><button data-k="KeyW">▲</button><span></span><button data-k="KeyA">◀</button><button data-k="KeyS">▼</button><button data-k="KeyD">▶</button></div>
-<div><button data-k="KeyK">Block</button><button data-k="KeyL">Dash</button><button data-k="KeyJ">Slash</button></div>
+<div id="stick"><i></i></div>
+<div id="acts">
+<button data-k="KeyK" aria-label="Block"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 6-4 9.5-8 11-4-1.5-8-5-8-11V5z"/></svg></button>
+<button data-k="KeyL" aria-label="Dash"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5l7 7-7 7M11 5l7 7-7 7" fill="none" stroke-width="3"/></svg></button>
+<button data-k="KeyJ" aria-label="Slash"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 2l2 2-11 13-4-4zM5 12l7 7-2 2-2-2-3 3-2-2 3-3-2-2z"/></svg></button>
+</div>
 </div>
 <div id="menu">
+<div id="fall"></div>
 <h1>Crimson<br>Samurai</h1>
 <p id="result"></p>
 <div data-p="main"><button data-go="play">Play</button><button data-mode="tut">Tutorial</button><button data-go="settings">Settings</button></div>
-<div data-p="play" hidden><button data-mode="online">Online</button><button data-go="offline">Offline</button><button data-go="main">Back</button></div>
+<div data-p="play" hidden><button data-go="story">Story mode</button><button data-mode="online">Online</button><button data-go="offline">Offline</button><button data-go="main">Back</button></div>
+<div data-p="story" hidden><button id="continue">Continue journey</button><button id="newgame">New journey</button><button data-go="play">Back</button></div>
 <div data-p="lobby" hidden><button id="create">Create room</button><label>Code<input id="code" maxlength="5" size="7" autocomplete="off" spellcheck="false"></label><button id="join">Join room</button><button data-go="play">Back</button></div>
-<div data-p="offline" hidden><button data-mode="wave">Boss rush</button><button data-mode="play">Fight computer 1v1</button><button data-mode="two">Two players</button><button data-go="play">Back</button></div>
+<div data-p="offline" hidden><button data-mode="wave">Boss rush</button><button data-go="boss">Boss battle</button><button data-go="duel">Duel an enemy</button><button data-go="play">Back</button></div>
+<div data-p="boss" hidden><div id="bosses"></div><button data-go="offline">Back</button></div>
+<div data-p="duel" hidden><div id="foes"></div><button data-go="offline">Back</button></div>
 <div data-p="settings" hidden>
-<label>Time of day<select id="time"><option value="random">Random</option><option value="day">Day</option><option value="evening">Evening</option><option value="night">Night</option></select></label>
-<label>Map<select id="map"><option value="random">Random</option><option value="meadow">Crimson Meadow</option><option value="snow">Snow Shrine</option><option value="bamboo">Bamboo Grove</option><option value="lake">Mirror Lake</option></select></label>
-<label>Music<input id="mvol" type="range" min="0" max="1" step=".05"></label>
-<label>Sound effects<input id="svol" type="range" min="0" max="1" step=".05"></label>
+<nav><button data-tab="game">Game</button><button data-tab="you">Samurai</button><button data-tab="keys">Controls</button></nav>
+<div class="sheet" data-t="game"><label>Time of day<select id="time"><option value="random">Random</option><option value="day">Day</option><option value="evening">Evening</option><option value="night">Night</option></select></label><label>Map<select id="map"><option value="random">Random</option><option value="meadow">Crimson Meadow</option><option value="snow">Snow Shrine</option><option value="bamboo">Bamboo Grove</option><option value="sakura">Sakura Garden</option></select></label><label>Music<input id="mvol" type="range" min="0" max="1" step=".05"></label><label>Sound effects<input id="svol" type="range" min="0" max="1" step=".05"></label></div>
+<div class="sheet" data-t="you"><canvas id="preview" width="96" height="72"></canvas><label>Name<input id="pname" type="text" maxlength="14" autocomplete="off"></label><label>Samurai<select id="skin"></select></label></div>
+<div class="sheet" data-t="keys"><div id="binds"></div><p>Turn the camera with the wheel or by middle-dragging. Esc or P pauses.</p><p><b>Controller:</b> left stick move, right stick camera, X slash, B block, RT dash, Y flask, A rest or talk, Start pause.</p><button id="resetkeys">Reset controls</button></div>
 <button id="done">Back</button></div>
 <div data-p="pause" hidden><button id="resume">Resume</button><button data-go="settings">Settings</button><button id="leave">Quit to menu</button></div>
 </div>
 <div id="bars"></div>
+<div id="lore" hidden></div>
+<canvas id="minimap" width="126" height="126" hidden></canvas>
+<div id="talk" hidden><b></b><span></span></div>
+<button id="interact" hidden></button>
+<button id="flask" hidden></button>
+<div id="boss" hidden><span></span><div><i></i></div></div>
 <div id="guide" hidden></div>
 <button id="quit" hidden>Pause</button>
 <script src="vendor/three.min.js"></script>
@@ -43,18 +60,26 @@
 <script src="src/entities/fighter.js"></script>
 <script src="src/entities/katana.js"></script>
 <script src="src/core/input.js"></script>
+<script src="src/ui/joystick.js"></script>
 <script src="src/audio/sfx.js"></script>
 <script src="src/audio/music.js"></script>
 <script src="src/world/time-of-day.js"></script>
 <script src="src/game/state.js"></script>
+<script src="src/ui/controls.js"></script>
 <script src="src/game/tutorial.js"></script>
+<script src="src/story/layout.js"></script>
+<script src="src/story/scenery.js"></script>
+<script src="src/story/story.js"></script>
 <script src="src/ui/menu.js"></script>
 <script src="src/game/projectiles.js"></script>
 <script src="vendor/peerjs.min.js"></script>
 <script src="src/net/peer-room.js"></script>
 <script src="src/net/online.js"></script>
+<script src="src/ui/profile.js"></script>
+<script src="src/game/boss.js"></script>
 <script src="src/game/combat.js"></script>
 <script src="src/game/ai.js"></script>
+<script src="src/ui/gamepad.js"></script>
 <script src="src/main.js"></script>
 </body>
 </html>
