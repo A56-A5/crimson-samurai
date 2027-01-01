@@ -13,7 +13,10 @@ float r=clamp((abs(l-focus)-3.)*1.1,0.,7.);vec3 s=texture2D(c,v).rgb;
 for(int i=1;i<32;i++){float f=float(i),a=f*2.39996;s+=texture2D(c,v+vec2(cos(a),sin(a))*sqrt(f/32.)*r*px).rgb;}
 float vg=1.-.25*dot(v-.5,v-.5);gl_FragColor=vec4(s/32.*vg,1.);}`});
 const post=new THREE.Scene(),flat=new THREE.OrthographicCamera(-1,1,1,-1,0,1);post.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2),lens));
-function resize(){const q=Math.min(devicePixelRatio,1.5),w=innerWidth*q|0,h=innerHeight*q|0;R.setPixelRatio(q);R.setSize(innerWidth,innerHeight);rt.setSize(w,h);lens.uniforms.px.value.set(1/w,1/h);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}
+const view={w:innerWidth,h:innerHeight,rot:false},touch=matchMedia('(pointer:coarse)').matches;
+function resize(){view.rot=touch&&innerHeight>innerWidth;view.w=view.rot?innerHeight:innerWidth;view.h=view.rot?innerWidth:innerHeight;
+  document.body.classList.toggle('rot',view.rot);document.body.classList.toggle('touch',touch);
+  document.documentElement.style.setProperty('--w',view.w+'px');document.documentElement.style.setProperty('--h',view.h+'px');const q=Math.min(devicePixelRatio,1.5),w=view.w*q|0,h=view.h*q|0;R.setPixelRatio(q);R.setSize(view.w,view.h);rt.setSize(w,h);lens.uniforms.px.value.set(1/w,1/h);cam.aspect=view.w/view.h;cam.updateProjectionMatrix()}
 onresize=resize;resize();
 const hemi=new THREE.HemisphereLight('#ffe9d6','#5a3550',.72);scene.add(hemi);
 const sun=new THREE.DirectionalLight('#ffdcb8',.68);sun.position.set(11,13,5);sun.castShadow=true;

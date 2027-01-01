@@ -1,3 +1,4 @@
+const RED_LEAF=['#c41a22','#a20f1d','#70091a'];let LEAF=RED_LEAF,lampSpots=[];
 const vox={};
 const put=(c,x,y,z,sx,sy=sx,sz=sx)=>(vox[c]=vox[c]||[]).push([x,y,z,sx,sy,sz]);
 const rnd=(a,b)=>a+Math.random()*(b-a), pick=a=>a[Math.random()*a.length|0];
@@ -7,7 +8,7 @@ function puff(x,y,z,r){const seen={};for(let i=0;i<r*r*260;i++){
   const X=snap(x+Math.cos(a)*w*q),Y=snap(y+b*q*.75),Z=snap(z+Math.sin(a)*w*q),k=X+','+Y+','+Z;
   if(seen[k]||Y<.05)continue;seen[k]=1;
   const lit=b+Math.cos(a)*w*.5+rnd(-.5,.5);
-  put(lit>.6?'#c41a22':lit>-.2?'#a20f1d':'#70091a',X,Y,Z,.15)}}
+  put(lit>.6?LEAF[0]:lit>-.2?LEAF[1]:LEAF[2],X,Y,Z,.15)}}
 function limb(a,b,w){for(let i=0;i<=30;i++){const k=i/30;put('#35191c',a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k,a[2]+(b[2]-a[2])*k,w*(1-k*.5))}}
 function tree(x,z,s){
   const top=[x+.2*s,2.4*s,z];limb([x,0,z],top,.55*s);

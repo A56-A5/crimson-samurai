@@ -1,6 +1,6 @@
 /* music: one .wav per scene under assets/audio/music */
 const tracks={};let song,playing;
-const wanted=()=>({demo:'menu',wave:'boss',online:'online'})[mode]||'duel';
+const wanted=()=>mode==='story'?(bossAwake?'boss':'online'):({demo:'menu',wave:'boss',online:'online'})[mode]||'duel';
 function music(){if(!ac)return;const name=wanted();if(name===playing)return;playing=name;
   if(!musicBus){musicBus=ac.createGain();musicBus.connect(ac.destination)}musicBus.gain.value=vol.m*.55;
   if(song){const o=song;o.g.gain.setTargetAtTime(0,ac.currentTime,.3);o.n.stop(ac.currentTime+1.4);song=null}

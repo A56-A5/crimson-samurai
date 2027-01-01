@@ -1,8 +1,8 @@
 /* four arenas, each rebuilt from voxels on demand */
 const MAPS={meadow:{name:'Crimson Meadow',sky:'#c5a182',petal:'#98101d'},snow:{name:'Snow Shrine',sky:'#bcc6d1',petal:'#ffffff'},
-  bamboo:{name:'Bamboo Grove',sky:'#a7b48c',petal:'#7f9a3d'},lake:{name:'Mirror Lake',sky:'#f3ecd2',petal:'#e8782a'}};
+  bamboo:{name:'Bamboo Grove',sky:'#a7b48c',petal:'#7f9a3d'},sakura:{name:'Sakura Garden',sky:'#ecd3da',petal:'#ff9fbd'}};
 let trees=[],built=[],arena='';
-const lanterns=(r,cap)=>{for(let a=0;a<6.2;a+=.785){const x=Math.sin(a)*r,z=Math.cos(a)*r;
+const lanterns=(r,cap)=>{for(let a=0;a<6.2;a+=.785){const x=Math.sin(a)*r,z=Math.cos(a)*r;lampSpots.push([x,z]);
   put('#726670',x,.5,z,.28,1,.28);put('#ffd489',x,1.15,z,.34,.3,.34);put('#4d3f4b',x,1.4,z,.62,.16,.62);put(cap,x,1.55,z,.34,.16,.34)}};
 const gate=(c,z)=>{for(const x of [-2,2])put(c,x,1.8,z,.4,3.6,.4);put('#2a1418',0,3.75,z,5.8,.3,.6);put(c,0,3,z,4.8,.22,.35)};
 const field=(n,colors,h0,h1,w)=>{for(let i=0;i<n;i++){const a=rnd(0,6.28),q=Math.sqrt(Math.random())*16*(1+.08*Math.sin(a*5)+.05*Math.sin(a*11)),x=Math.cos(a)*q,z=Math.sin(a)*q,h=rnd(h0,h1);put(pick(colors),x,h/2,z,w,h,w)}};
@@ -22,9 +22,9 @@ const BUILD={
     for(const x of [-2,2])for(let y=0;y<3.6;y+=.3)put('#8d1420',x,y,-16,.45,.3,.45);gate('#8d1420',-16);put('#f4f7fb',0,3.98,-16,5.9,.16,.64);lanterns(13,'#f4f7fb');rocks(['#77808f','#f4f7fb'],[[12,8],[-13,-6],[-8,12],[9,-12]])},
   bamboo(){ring(bamboo);for(let a=.2;a<6.2;a+=.55){bamboo(Math.sin(a)*24,Math.cos(a)*24,1.1);built.push(bake())}
     field(14000,['#77894a','#8d9c55','#a9b066','#6a7b41'],.08,.34,.045);field(900,['#c9b57a','#b09a62'],.02,.04,.22);lanterns(14,'#3f4a2a');rocks(['#6d7462','#555c4d'],[[12,-8],[-12,7],[5,13]])},
-  lake(){ring(tree);for(let i=0;i<2600;i++){const a=rnd(0,6.28),q=Math.sqrt(Math.random())*18;put(pick(['#7892cf','#8ea7dd','#aabce6']),Math.cos(a)*q,.015,Math.sin(a)*q,rnd(.2,1.1),.012,.07)}
-    for(const r of [3,6,9.5,13.5])for(let a=0;a<6.28;a+=.45/r)if(Math.sin(a*r*2)>-.3)put('#6b86c6',Math.cos(a)*r,.03,Math.sin(a)*r,.2,.012,.1);
-    gate('#b23a1e',-15);rocks(['#2c2440','#43365c'],[[14,3],[-13,-9],[-10,11],[8,-13]]);lanterns(15,'#2c2440')}};
+  sakura(){ring(tree);for(const [x,z] of [[-16,6],[15,9],[10,-16],[-12,-15]]){tree(x,z,.8);built.push(bake())}
+    field(15000,['#93a86b','#a8bb7a','#bccb8f','#7f965d'],.06,.22,.05);field(2200,['#ffd3df','#f7a8c0','#ffe8ee'],.02,.04,.14);
+    for(let a=.8;a<6.3;a+=.7)puff(Math.sin(a)*16,.3,Math.cos(a)*16,rnd(.6,.95));lanterns(14.4,'#4d3f4b');gate('#b8324a',-16.2);rocks(['#8d8794','#6f6a78'],[[13,-7],[-14,4],[6,13.5]])}};
 function buildMap(name){if(!BUILD[name])name='meadow';if(name===arena)return;arena=name;
-  for(const g of built){scene.remove(g);g.children.forEach(m=>{m.material.dispose();m.dispose&&m.dispose()})}built=[];trees=[];BUILD[name]();built.push(bake())}
+  for(const g of built){scene.remove(g);g.children.forEach(m=>{m.material.dispose();m.dispose&&m.dispose()})}built=[];trees=[];lampSpots=[];LEAF=name==='sakura'?['#ffd3df','#f7a8c0','#d9759a']:RED_LEAF;BUILD[name]();built.push(bake())}
 const petals=[...Array(90)].map(()=>{const p=new THREE.Mesh(box,new THREE.MeshBasicMaterial({color:'#98101d'}));p.scale.setScalar(rnd(.04,.09));p.position.set(rnd(-15,15),rnd(0,7),rnd(-15,15));scene.add(p);return p});

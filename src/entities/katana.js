@@ -39,12 +39,18 @@ function katana(g,hx,hy,x,y,len){
   for(let i=0;i<a.length;i+=4)if(o[i+3]<128&&(o[i-1]>127||o[i+7]>127||o[i-381]>127||o[i+387]>127))a.set([25,11,18,255],i);
   g.putImageData(im,0,0);
 }
+function polearm(blade){return (g,hx,hy,x,y,len)=>{g.clearRect(0,0,96,72);
+  const sq=(i,o,s,c)=>{g.fillStyle=c;g.fillRect(Math.round(hx+x*i*len+y*o-s/2),Math.round(hy+y*i*len-x*o-s/2),s,s)};
+  for(let i=-16;i<=30;i+=.5)sq(i,0,4,'#170b14');for(let i=-15;i<=29;i+=.5)sq(i,0,2,blade?'#8a1f2c':'#7a5a38');
+  if(blade){for(let i=22;i<=37;i+=.5){const b=Math.pow((i-22)/15,2)*4;sq(i,b,i<33?5:3,'#170b14')}for(let i=23;i<=36;i+=.5){const b=Math.pow((i-22)/15,2)*4;sq(i,b,i<33?3:1,'#e8f0ff')}sq(22,0,5,'#f0c24f')}
+  else{for(const e of [29,-14]){for(let i=e-3;i<=e+3;i+=.5)sq(i,0,7,'#170b14');for(let i=e-2;i<=e+2;i+=.5)sq(i,0,5,'#5b5866')}for(const i of [27,31])for(const o of [-3,3])sq(i,o,2,'#d9d6e0')}}}
+const naginata=polearm(true),staff=polearm(false);
 function pixelSword(f){
   const g=f.layer.getContext('2d',{willReadFrequently:true}),dead=f.state==='dead';
   if(dead||f.bow)return;
   const d=f.dir,c=Math.cos(yaw),n=Math.sin(yaw),toward=d.x*n+d.z*c;
   let x=(d.x*c-d.z*n)*Math.sign(f.mesh.scale.x),y=-d.y+toward*.45;const m=Math.hypot(x,y)||1;
-  katana(g,f.hand[0],f.hand[1],x/m,y/m,Math.max(.7,Math.min(1,m)));
+  (f.skin==='genkai'?staff:f.skin==='tsukiko'?naginata:katana)(g,f.hand[0],f.hand[1],x/m,y/m,Math.max(.7,Math.min(1,m)));
   f.g.globalCompositeOperation=toward<-.3?'destination-over':'source-over';f.g.drawImage(f.layer,0,0);f.g.globalCompositeOperation='source-over';
   f.g.fillStyle='#e8b48e';f.g.fillRect(Math.round(f.hand[0])-2,Math.round(f.hand[1])-1,3,3);
 }

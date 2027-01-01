@@ -1,8 +1,8 @@
 /* fighters are drawn from baked sprite sheets (npm run sprites) */
-const SHEET_NAMES=['hero','ronin','kasa','shinobi','guard','archer','warlord'],VIEWS=['side','front','back'];
+const SHEET_NAMES=['hero','ronin','kasa','shinobi','guard','archer','warlord','genkai','tsukiko','azure','jade','gold','ivory'],VIEWS=['side','front','back'];
 const sheets={};let hands={};
 const assetsReady=Promise.all([fetch('assets/sprites/frames.json').then(r=>r.json()).then(j=>hands=j),
-  ...SHEET_NAMES.map(n=>new Promise((ok,fail)=>{const i=new Image();i.onload=ok;i.onerror=fail;i.src=`assets/sprites/${n}.png`;sheets[n]=i}))]);
+  ...[...SHEET_NAMES,'folk'].map(n=>new Promise((ok,fail)=>{const i=new Image();i.onload=ok;i.onerror=fail;i.src=(window.assetURL||(p=>p))(`assets/sprites/${n}.png`);sheets[n]=i}))]);
 function frameOf(f,t){const b=f.cut===1?1:0,s=f.state;
   if(s==='idle')return Math.sin(t*3+f.head*2)>.3?1:0;
   if(s==='run'){const i=((Math.floor(t*13/6.2832*8)%8)+8)%8;return 2+(f.backstep?7-i:i)}
