@@ -8,7 +8,7 @@ const AREAS=[
 {name:'Shirakawa Village',at:[1,0],foes:['ronin','kasa','ronin'],map:[
 'TTTTTTTTTTTTTTT','Tfffff.HHH..m.T','Tfffff.HHH....T','Tfff.e.....HH.T','T...=====..HH.T','T.HH=...=.....T','..HH=.n.=..c...',
 '====..l.====e==','.......c...=...','THHH..HHH..=HHT','THHH..HHH.e=HHT','T....n.....=..T','T.TT..HH.s.=.TT','Tm.T..HH...TTTT','TTTTTTTTTTTTTTT']},
-{name:'The Warlord’s Fort',at:[2,0],boss:'warlord',map:[
+{name:'Kurogane’s Fort',at:[2,0],boss:'warlord',map:[
 'TTTTTTGGGTTTTTT','T.###.....###.T','T.#b.......b#.T','T.#.........#.T','T.#....k....#.T','T.#.........#.T','..#b.......b#.T',
 '..####...####.T','......#.#.....T','T.cc.......cc.T','T.cc..e.e...c.T','TTT..........TT','T..s....n...m.T','T.....TTT.....T','TTTTTTTTTTTTTTT']},
 {name:'Frozen River',at:[2,1],foes:['archer','shinobi','archer'],map:[
@@ -17,7 +17,7 @@ const AREAS=[
 {name:'Pilgrim Town',at:[1,1],foes:['guard','kasa','archer','shinobi'],map:[
 'TTTTTTTTTTTTTTT','T.HH.HHH.HH.m.T','T.HH.HHH.HH...T','T.......e.....T','T.HHHH.l.HH.HHT','T.HHHH...HH.HHT','.....=====.....',
 '..n..=.c.=..s..','HHH.e=...=e....','HHH..=.HH=.HHHT','T....=.HH=.HHHT','T.HH.=====....T','T.HH...n..cc..T','Tm.....TT.....T','TTTTTTTTTTTTTTT']},
-{name:'Temple of the Abbot',at:[0,1],boss:'genkai',map:[
+{name:'Tetsugan’s Temple',at:[0,1],boss:'genkai',map:[
 'TTTTTTGGGTTTTTT','T....l.=.l....T','T.###..=..###.T','T.#....=....#.T','T.#.g..k..g.#.T','T.#.........#.T','T.#.g.....g.#..',
 'T.###.....###..','T....##.##..s..','T.PPP..=...n..T','T.PPP..=..HH..T','T.PPP..=..HH..T','T......=......T','T.m.TT.=.TT...T','TTTTTTTTTTTTTTT']},
 {name:'Whispering Bamboo',at:[0,2],foes:['shinobi','shinobi','archer'],map:[

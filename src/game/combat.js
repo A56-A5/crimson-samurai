@@ -22,11 +22,11 @@ function land(a,d){
 function update(f,o,c,dt){
   if(mode==='story'&&!f.kind&&!$('talk').hidden)c={x:0,z:0};
   f.t+=dt;const s=f.state,free=s==='idle'||s==='run'||s==='block';
-  if(s!=='block')f.sta=Math.min(100,f.sta+22*dt);
+  if(s!=='block'&&(f.kind||(s!=='wind'&&s!=='cut'&&s!=='rec')))f.sta=Math.min(100,f.sta+22*dt);
   if(free){
     const dx=o.x-f.x,dz=o.z-f.z,d=Math.hypot(dx,dz);if(d>.01){f.fx=dx/d;f.fz=dz/d}else{const m=Math.hypot(c.x,c.z);if(m>.1){f.fx=c.x/m;f.fz=c.z/m}}
     const n=Math.hypot(c.x,c.z);
-    if(c.atk){const lat=c.z*f.fx-c.x*f.fz,fwd=c.x*f.fx+c.z*f.fz;f.cut=lat>.5?1:lat<-.5?0:fwd>.5?2:((f.cut||0)+1)%3;f.combo=0;f.queued=false;f.move=null;set(f,'wind',f.bow?.7:f.boss?.42:.18)}
+    if(c.atk&&(f.kind||f.sta>=12)){if(!f.kind)f.sta-=12;const lat=c.z*f.fx-c.x*f.fz,fwd=c.x*f.fx+c.z*f.fz;f.cut=lat>.5?1:lat<-.5?0:fwd>.5?2:((f.cut||0)+1)%3;f.combo=0;f.queued=false;f.move=null;set(f,'wind',f.bow?.7:f.boss?.42:.18)}
     else if(c.dash&&f.sta>=25){f.sta-=25;f.dx=n?c.x/n:-f.fx;f.dz=n?c.z/n:-f.fz;set(f,'dash',.18);sfx('dash')}
     else if(c.block){if(s!=='block'){set(f,'block');f.blockAt=performance.now()}}
     else if(n>.1){if(s!=='run')set(f,'run');const v=f.kind&&(mode==='wave'||mode==='story')?f.spd*Math.min(1,n):4;f.x+=c.x/n*v*dt;f.z+=c.z/n*v*dt}
@@ -37,7 +37,7 @@ function update(f,o,c,dt){
     if(s==='wind'&&f.t>=f.dur&&f.move)bossStrike(f);
     else if(s==='wind'&&f.t>=f.dur){set(f,'cut',.14);f.x+=f.fx*.45;f.z+=f.fz*.45;sfx('swing');strike(f)}
     else if(s==='cut'&&f.t>=f.dur)set(f,'rec',.24);
-    else if(s==='rec'&&f.queued&&f.t>.08){f.queued=false;f.combo=1;f.cut=f.cut===0?1:f.cut===1?2:0;set(f,'wind',f.boss?.3:.14)}
+    else if(s==='rec'&&f.queued&&f.t>.08&&(f.kind||f.sta>=12)){if(!f.kind)f.sta-=12;f.queued=false;f.combo=1;f.cut=f.cut===0?1:f.cut===1?2:0;set(f,'wind',f.boss?.3:.14)}
     else if(s!=='dead'&&s!=='wind'&&s!=='cut'&&f.t>=f.dur)set(f,'idle');
   }
   if(mode!=='story'){const r=Math.hypot(f.x,f.z);if(r>14){f.x*=14/r;f.z*=14/r}}
