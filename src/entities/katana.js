@@ -1,7 +1,8 @@
 /* 3D katana: blade direction is (right, up, forward) of the fighter; cut 0 and 1 sweep sideways, 2 is overhead */
 function swing(type,k){if(type===2){const e=2.2-3*k;return [0,Math.sin(e),Math.cos(e)]}
   const a=(type?-1:1)*(2.1-4.2*k);return [Math.sin(a),.25-.4*k,Math.cos(a)]}
-const world=(f,[r,u,w])=>new THREE.Vector3(-f.fz*r+f.fx*w,u,f.fx*r+f.fz*w).normalize();
+const flipped=f=>f.mesh.scale.x<0||(f.state==='block'&&f.view==='back');
+const world=(f,[r,u,w])=>{if(flipped(f))r=-r;return new THREE.Vector3(-f.fz*r+f.fx*w,u,f.fx*r+f.fz*w).normalize()};
 /* the slash trail is a spray of little cubes; the sword itself is pixel art on the sprite layer */
 const dot=new THREE.Object3D(),blank=()=>{const c=document.createElement('canvas');c.width=96;c.height=72;return c};
 for(const f of F){
