@@ -1,35 +1,61 @@
 # Crimson Samurai
 
-A pixel-art katana fighter. Hand-drawn 2D samurai duel inside 3D voxel arenas.
+A pixel-art katana fighter: 2D samurai duelling inside 3D voxel worlds.
 
 ![Gameplay](docs/media/gameplay.gif)
 
 ![Fighters](docs/media/fighters.gif)
 
-## Gameplay
+## Modes
 
-- **Duels** against the computer or a friend on the same keyboard, first to two rounds.
-- **Boss rush**: six waves of ronin, shinobi, guards and archers, ending with the Warlord.
-- **Online**: everyone in the room shares one meadow.
-- Three sword cuts, combos, dashes, blocks and perfectly timed parries.
-- Four arenas at day, evening or night.
+- **Story mode**: a journey through nine areas in three regions, with a shrine to rest at in each. Enemies attack once they see you. Three bosses stand in the way.
+- **Boss rush**: seven waves back to back.
+- **Boss battle**: fight the Warlord, Abbot Genkai or Tsukiko on their own.
+- **Duel**: choose your enemy, first to two rounds.
+- **Online**: up to four players in one arena, joined by room code.
+- **Tutorial**: learn to slash, combo, dash and parry.
+
+## Enemies
+
+| Enemy | How they fight |
+|---|---|
+| Ronin | Patient, punishes your misses |
+| Straw Hat | Parries at the last moment |
+| Shinobi | Rushes, circles and dashes behind you |
+| Banner Guard | Holds block, so break the guard |
+| Archer | Keeps away and shoots |
+| **The Warlord** | Charges, spins and shakes the ground |
+| **Abbot Genkai** | Leaps, quakes and bursts with fire |
+| **Tsukiko, Moon Blade** | Vanishes, dashes and throws crescents |
+
+## Features
+
+- Three sword cuts, combos, dashes, blocks and parries.
+- Meadow, snow, bamboo and sakura arenas, at day, evening or night.
+- Seven samurai skins and your own name.
+- Rebindable keys, plus a joystick and buttons on phones.
+
+## Controls
+
+| Action | Default |
+|---|---|
+| Move | W A S D |
+| Slash | Left click or J |
+| Block / parry | Right click or K |
+| Dash | Space or L |
+| Drink flask / rest at shrine | R / F |
+| Turn camera | Q E, mouse wheel or middle-drag |
+| Pause | P or Esc |
+
+On a controller: left stick moves, right stick turns the camera, X slashes, B blocks, RT dashes, Y drinks from the flask, A rests or talks, Start pauses.
+
+## Screenshots
 
 | Crimson Meadow | Snow Shrine |
 |---|---|
 | ![](docs/media/meadow.png) | ![](docs/media/snow.png) |
-| Bamboo Grove | Mirror Lake |
-| ![](docs/media/bamboo.png) | ![](docs/media/lake.png) |
-
-## Controls
-
-| Action | Player one | Player two |
-|---|---|---|
-| Move | W A S D | Arrows |
-| Slash | J | , |
-| Block / parry | K | . |
-| Dash | L | / |
-| Turn camera | Q E or drag | |
-| Pause | P or Esc | |
+| Bamboo Grove | Sakura Garden |
+| ![](docs/media/bamboo.png) | ![](docs/media/sakura.png) |
 
 ## Play
 

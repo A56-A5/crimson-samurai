@@ -11,7 +11,8 @@ Plain browser scripts sharing one global scope, loaded in the order listed in `i
 | src/game | state, combat, AI, projectiles, tutorial |
 | src/audio | effects and music |
 | src/net | online play |
-| src/ui | menus |
+| src/ui | menus, controls, joystick, profile |
+| src/story | hand-drawn maps (layout.js), voxel scenery (scenery.js) and rules (story.js) |
 
 ## Sprite sheets
-One PNG per fighter. Cells are 96x72. Rows: side, front, back. Columns: idle 0-1, run 2-9, wind 10-11, cut 12-13, recover 14-15, block 16, dash 17, hurt 18. `frames.json` holds hand and neck positions. The katana is drawn at runtime so it can point in any 3D direction.
+One PNG per fighter. The two bosses Genkai and Tsukiko have their own art in `tools/painter-bosses.js`. Cells are 96x72. Rows: side, front, back. Columns: idle 0-1, run 2-9, wind 10-11, cut 12-13, recover 14-15, block 16, dash 17, hurt 18. `frames.json` holds hand and neck positions. The katana is drawn at runtime so it can point in any 3D direction.
