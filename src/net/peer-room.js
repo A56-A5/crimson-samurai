@@ -1,8 +1,15 @@
 /* peer-to-peer room over WebRTC (PeerJS). The host relays between guests, up to four players.
    Same shape as the claude.ai room: peers() and presence(). */
 const PREFIX='crimson-samurai-',MAX_GUESTS=3;
+/* STUN finds the public mapping; Metered's TURN relays when two NATs refuse a direct path
+   (PeerJS discontinued its free TURN in 2023). window.PEER_OPTIONS overrides all of this. */
+const ICE={config:{iceServers:[
+  {urls:['stun:stun.l.google.com:19302','stun:stun.relay.metered.ca:80']},
+  {urls:['turn:global.relay.metered.ca:80','turn:global.relay.metered.ca:80?transport=tcp',
+         'turn:global.relay.metered.ca:443','turns:global.relay.metered.ca:443?transport=tcp'],
+   username:'38cf57a0886a65b6b11f8300',credential:'NxQBlavNOEX/+pOo'}]}};
 function peerRoom(code,hosting,onLost){return new Promise((resolve,reject)=>{
-  const options=window.PEER_OPTIONS||{},peer=hosting?new Peer(PREFIX+code,options):new Peer(options);
+  const options=window.PEER_OPTIONS||ICE,peer=hosting?new Peer(PREFIX+code,options):new Peer(options);
   const others=new Map(),links=new Set(),mine={};let done=false,closed=false;
   const fail=why=>{if(done)return;done=true;clearTimeout(timer);peer.destroy();reject(new Error(why))};
   const timer=setTimeout(()=>fail('Could not connect. Check the code, or your network may block direct connections.'),15000);
