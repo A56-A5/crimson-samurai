@@ -20,6 +20,7 @@ Commits are authored as alvivinod16 <alvivinod16@gmail.com>. They group the code
 - feat: story mode with nine areas and shrines, human bosses, rebindable controls and tabbed settings
 - feat(story): landmarks, shrine lore and ending; docs: update README and story status
 - docs: refresh commit list
+- feat: voxel rebuild of arenas and story, co-op bosses, combat feedback, boss sounds, new menus, HUD, dialogue and loading screen
 
 ## Push to GitHub
 

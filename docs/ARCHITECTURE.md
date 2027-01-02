@@ -8,9 +8,9 @@ Plain browser scripts sharing one global scope, loaded in the order listed in `i
 | src/world | voxels, maps, time of day |
 | src/sprites | sprite sheet loading and animation frames |
 | src/entities | fighters, pixel katana, death effect |
-| src/game | state, combat, AI, projectiles, tutorial |
+| src/game | state, combat, AI, bosses, projectiles, hit and heal effects (fx.js), tutorial |
 | src/audio | effects and music |
-| src/net | online play |
+| src/net | online duels (online.js), co-op bosses (coop.js), PeerJS rooms |
 | src/ui | menus, controls, joystick, profile |
 | src/story | hand-drawn maps (layout.js), voxel scenery (scenery.js) and rules (story.js) |
 

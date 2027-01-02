@@ -12,7 +12,7 @@ A pixel-art katana fighter: 2D samurai duelling inside 3D voxel worlds.
 - **Boss rush**: seven waves back to back.
 - **Boss battle**: fight Kurogane, Tetsugan Osho or Tsukiko on their own.
 - **Duel**: choose your enemy, first to two rounds.
-- **Online**: up to four players in one arena, joined by room code.
+- **Online**: up to four players, joined by room code. Duel each other, or team up for a boss rush or a single boss.
 - **Tutorial**: learn to slash, combo, dash and parry.
 
 ## Enemies
@@ -34,6 +34,11 @@ A pixel-art katana fighter: 2D samurai duelling inside 3D voxel worlds.
 - Meadow, snow, bamboo and sakura arenas, at day, evening or night.
 - Seven samurai skins and your own name.
 - Rebindable keys, plus a joystick and buttons on phones.
+
+- Voxel arenas and story world built from small cubes.
+- Damage numbers, hit flashes, a healing animation and a separate sound for each boss weapon and area attack.
+- Try again straight from the result screen.
+- Lighter graphics and touch buttons on phones.
 
 ## Controls
 
@@ -62,3 +67,7 @@ On a controller: left stick moves, right stick turns the camera, X slashes, B bl
     npm start
 
 Then open http://localhost:8080
+
+## Credits
+
+Built by [A56-A5](https://github.com/A56-A5).
