@@ -18,4 +18,4 @@ function tree(x,z,s){
 const box=new THREE.BoxGeometry(1,1,1),M=new THREE.Object3D();
 function bake(){const grp=new THREE.Group();for(const c in vox){const m=new THREE.InstancedMesh(box,new THREE.MeshLambertMaterial({color:c}),vox[c].length);
   vox[c].forEach(([x,y,z,a,b,d],i)=>{M.position.set(x,y,z);M.scale.set(a,b,d);M.updateMatrix();m.setMatrixAt(i,M.matrix)});
-  m.castShadow=m.receiveShadow=true;m.frustumCulled=false;grp.add(m);delete vox[c]}scene.add(grp);return grp}
+  m.receiveShadow=true;m.castShadow=!touch;m.frustumCulled=false;grp.add(m);delete vox[c]}scene.add(grp);return grp}

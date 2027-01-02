@@ -5,10 +5,10 @@ const TIMES={day:{sky:'#c5a182',top:'#ffe9d6',low:'#5a3550',amb:.72,sun:'#ffdcb8
 const lamps=[...Array(8)].map(()=>{const l=new THREE.PointLight('#ff9a3c',0,8,1.6);scene.add(l);return l});
 const moon=new THREE.Mesh(new THREE.TorusGeometry(2,.14,6,48),new THREE.MeshBasicMaterial({color:'#fff4dc'}));moon.position.set(0,7,-24);scene.add(moon);
 let now='day';function setTime(name){now=TIMES[name]?name:'day';const t=TIMES[now],day=MAPS[arena||'meadow'];
-  const air=now==='day'?day.sky:t.sky;scene.background.set(air);sky.color.set(air);hemi.color.set(t.top);hemi.groundColor.set(t.low);hemi.intensity=t.amb;sun.color.set(t.sun);sun.intensity=t.power;sun.position.set(...t.at);
+  const air=now!=='day'?t.sky:day.bg;scene.background.set(air);sky.color.set(air);hemi.color.set(t.top);hemi.groundColor.set(t.low);hemi.intensity=t.amb;sun.color.set(t.sun);sun.intensity=t.power;sun.position.set(...t.at);
   for(const f of F)f.mesh.material.color.set(t.tint);
   for(const g of built)for(const m of g.children)if(m.material.color.getHexString()==='ffd489'){m.material.emissive.set('#ffa640');m.material.emissiveIntensity=t.glow}
-  lamps.forEach((l,i)=>{const q=lampSpots[i];l.visible=!!q&&t.glow>0;if(q)l.position.set(q[0]*.97,1.4,q[1]*.97);l.intensity=2.4*t.glow});moon.visible=now==='night';
+  lamps.forEach((l,i)=>{const q=lampSpots[i];l.visible=!!q&&t.glow>0&&!(touch&&i>1);if(q)l.position.set(q[0]*.97,1.4,q[1]*.97);l.intensity=2.4*t.glow});moon.visible=now==='night';
   petals.forEach((q,i)=>q.material.color.set(now==='night'&&i%2?'#d8ff8a':day.petal));
   }
 let timePref='random';try{timePref=localStorage.getItem('time2')||'random'}catch(e){}

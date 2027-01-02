@@ -18,10 +18,10 @@ function bossBrain(me,o,dt){
   if(me.cd<=0&&(me.state==='idle'||me.state==='run')){
     const list=MOVES[me.skin]||MOVES.warlord;let m=list[Math.random()*list.length|0];
     if(m==='spin'&&d>5)m=list[0];
-    const moon=me.skin==='tsukiko';me.cd=(rage?rnd(1.8,2.8):rnd(3,4.2))*(moon?.65:1);me.move=m;me.chain=0;say(CALLS[me.skin][m],800);me.cut=m==='slam'?2:0;me.fx=dx/d;me.fz=dz/d;set(me,'wind',WINDUP[m]*(rage?.8:1)*(moon?.85:1));return {x:0,z:0}}
+    const moon=me.skin==='tsukiko';me.cd=(rage?rnd(1.8,2.8):rnd(3,4.2))*(moon?.65:1);me.move=m;me.chain=0;say(CALLS[me.skin][m],800);sfx('warn');me.cut=m==='slam'?2:0;me.fx=dx/d;me.fz=dz/d;set(me,'wind',WINDUP[m]*(rage?.8:1)*(moon?.85:1));return {x:0,z:0}}
   const atk=d<2.2*me.size&&(me.aiT=(me.aiT||0)-dt)<=0;if(atk){me.aiT=rage?.5:1;me.chain=0}
   return {x:d>2?dx/d:0,z:d>2?dz/d:0,atk}}
-function bossStrike(f){const h=F[0],m=f.move;sfx('swing');
+function bossStrike(f){const h=f.target||F[0],m=f.move;sfx(weaponSound(f));if(MOVE_SOUND[m])sfx(MOVE_SOUND[m]);
   /* two chained moves: the first of three now, the other two queued for bossTick */
   if(m==='sanren'){f.chain=2;f.next='charge';f.move='charge';return bossStrike(f)}
   if(m==='sandan'){f.chain=2;f.next='blink';f.move='blink';return bossStrike(f)}
@@ -29,8 +29,8 @@ function bossStrike(f){const h=F[0],m=f.move;sfx('swing');
   if(m==='mangetsu'){set(f,'cut',.6);f.second=true;moonRing(f,0);return}
   if(m==='charge'){set(f,'cut',.5);f.hitDone=false}
   else if(m==='spin'){set(f,'cut',.55);f.hitDone=false}
-  else if(m==='slam'){set(f,'cut',.25);shock={x:f.x+f.fx*1.5,z:f.z+f.fz*1.5,r:.5,hit:false,from:f};shake=.5;sfx('hit')}
-  else if(m==='blink'){f.x=h.x-h.fx*2;f.z=h.z-h.fz*2;const dx=h.x-f.x,dz=h.z-f.z,n=Math.hypot(dx,dz)||1;f.fx=dx/n;f.fz=dz/n;sfx('dash');f.move=null;set(f,'wind',.28)}
+  else if(m==='slam'){set(f,'cut',.25);shock={x:f.x+f.fx*1.5,z:f.z+f.fz*1.5,r:.5,hit:false,from:f};shake=.5}
+  else if(m==='blink'){f.x=h.x-h.fx*2;f.z=h.z-h.fz*2;const dx=h.x-f.x,dz=h.z-f.z,n=Math.hypot(dx,dz)||1;f.fx=dx/n;f.fz=dz/n;sfx('blink');f.move=null;set(f,'wind',.28)}
   else if(m==='leap'){set(f,'cut',.6);f.from=[f.x,f.z];f.to=[h.x,h.z]}
   else if(m==='foxfire'){set(f,'cut',.2);const fx=f.fx,fz=f.fz;for(let i=0;i<12;i++){const a=i*.5236;f.fx=Math.cos(a);f.fz=Math.sin(a);shoot(f)}f.fx=fx;f.fz=fz}
   else{set(f,'cut',.2);const fx=f.fx,fz=f.fz;for(const a of [-.75,-.5,-.25,0,.25,.5,.75]){f.fx=fx*Math.cos(a)-fz*Math.sin(a);f.fz=fx*Math.sin(a)+fz*Math.cos(a);shoot(f)}f.fx=fx;f.fz=fz}}
@@ -43,7 +43,7 @@ function bossTick(dt){warn.visible=false;
     if(f.state==='cut'&&f.move==='charge'){f.x+=f.fx*17*dt;f.z+=f.fz*17*dt;if(!f.hitDone&&d<2.2){f.hitDone=true;hurtHero(22,f,true)}}
     if(f.state==='cut'&&f.move==='spin'){const a=dt*22,x=f.fx;f.fx=x*Math.cos(a)-f.fz*Math.sin(a);f.fz=x*Math.sin(a)+f.fz*Math.cos(a);if(!f.hitDone&&d<4.2){f.hitDone=true;hurtHero(20,f,false)}}
     if(f.state==='cut'&&f.move==='leap'){const k=Math.min(1,f.t/.55);f.x=f.from[0]+(f.to[0]-f.from[0])*k;f.z=f.from[1]+(f.to[1]-f.from[1])*k;f.lift=Math.sin(k*3.14159)*5;
-      warn.visible=true;warn.position.set(f.to[0],.4,f.to[1]);warn.scale.setScalar(3);if(k>=1){shock={x:f.x,z:f.z,r:.5,hit:false};if(Math.hypot(h.x-f.x,h.z-f.z)<3){shock.hit=true;hurtHero(24,f,false)}shake=.6;sfx('hit');f.move=null;f.lift=0;set(f,'rec',.5)}}
+      warn.visible=true;warn.position.set(f.to[0],.4,f.to[1]);warn.scale.setScalar(3);if(k>=1){shock={x:f.x,z:f.z,r:.5,hit:false};if(Math.hypot(h.x-f.x,h.z-f.z)<3){shock.hit=true;hurtHero(24,f,false)}shake=.6;sfx('quake');f.move=null;f.lift=0;set(f,'rec',.5)}}
     if(f.state==='cut'&&f.move==='rasen'&&(f.emit-=dt)<=0){f.emit=.1;f.turn+=.5;bolt(f,f.turn,10);bolt(f,f.turn+3.1416,10)}
     if(f.state==='cut'&&f.move==='mangetsu'&&f.second&&f.t>.35){f.second=false;moonRing(f,.224)}
     if(f.state==='hurt'||f.state==='stun')f.chain=0;

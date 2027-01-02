@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="src/styles/main.css">
 </head>
 <body>
+<div id="loading" role="status"><style>#loading{position:fixed;inset:0;z-index:20;background:#170b10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;color:#f6e6c8;font:700 16px 'Pixelify Sans',monospace}#loading b{font-size:34px;color:#e0303e;text-shadow:3px 3px 0 #000}#loading i{display:block;width:180px;height:12px;border:2px solid #d9a441;overflow:hidden}#loading s{display:block;width:36px;height:100%;background:#c0182a;animation:load 1s steps(10) infinite alternate}@keyframes load{to{transform:translateX(144px)}}</style><b>Crimson Samurai</b><i><s></s></i><span>Loading</span></div>
 <div id="hud"></div>
 <div id="msg"></div>
 <div id="touch">
@@ -25,12 +26,13 @@
 </div>
 <div id="menu">
 <div id="fall"></div>
+<div id="credit">Built by <a href="https://github.com/A56-A5" target="_blank" rel="noopener">A56-A5</a>. <a href="https://github.com/A56-A5/crimson-samurai" target="_blank" rel="noopener">Source on GitHub</a></div>
 <h1>Crimson<br>Samurai</h1>
 <p id="result"></p>
 <div data-p="main"><button data-go="play">Play</button><button data-mode="tut">Tutorial</button><button data-go="settings">Settings</button></div>
 <div data-p="play" hidden><button data-go="story">Story mode</button><button data-mode="online">Online</button><button data-go="offline">Offline</button><button data-go="main">Back</button></div>
 <div data-p="story" hidden><button id="continue">Continue journey</button><button id="newgame">New journey</button><button data-go="play">Back</button></div>
-<div data-p="lobby" hidden><button id="create">Create room</button><label>Code<input id="code" maxlength="5" size="7" autocomplete="off" spellcheck="false"></label><button id="join">Join room</button><button data-go="play">Back</button></div>
+<div data-p="lobby" hidden><label>Game<select id="gmode"><option value="">Players duel</option><option value="rush">Co-op boss rush</option><option value="warlord">Co-op: Kurogane</option><option value="genkai">Co-op: Tetsugan Osho</option><option value="tsukiko">Co-op: Tsukiko</option></select></label><button id="create">Create room</button><label>Code<input id="code" maxlength="5" size="7" autocomplete="off" spellcheck="false"></label><button id="join">Join room</button><button data-go="play">Back</button></div>
 <div data-p="offline" hidden><button data-mode="wave">Boss rush</button><button data-go="boss">Boss battle</button><button data-go="duel">Duel an enemy</button><button data-go="play">Back</button></div>
 <div data-p="boss" hidden><div id="bosses"></div><button data-go="offline">Back</button></div>
 <div data-p="duel" hidden><div id="foes"></div><button data-go="offline">Back</button></div>
@@ -40,6 +42,7 @@
 <div class="sheet" data-t="you"><canvas id="preview" width="96" height="72"></canvas><label>Name<input id="pname" type="text" maxlength="14" autocomplete="off"></label><label>Samurai<select id="skin"></select></label></div>
 <div class="sheet" data-t="keys"><div id="binds"></div><p>Turn the camera with the wheel or by middle-dragging. Esc or P pauses.</p><p><b>Controller:</b> left stick move, right stick camera, X slash, B block, RT dash, Y flask, A rest or talk, Start pause.</p><button id="resetkeys">Reset controls</button></div>
 <button id="done">Back</button></div>
+<div data-p="end" hidden><button id="retry">Try again</button><button id="endmenu">Back to menu</button></div>
 <div data-p="pause" hidden><button id="resume">Resume</button><button data-go="settings">Settings</button><button id="leave">Quit to menu</button></div>
 </div>
 <div id="bars"></div>
@@ -75,10 +78,12 @@
 <script src="vendor/peerjs.min.js"></script>
 <script src="src/net/peer-room.js"></script>
 <script src="src/net/online.js"></script>
+<script src="src/net/coop.js"></script>
 <script src="src/ui/profile.js"></script>
 <script src="src/game/boss.js"></script>
 <script src="src/game/combat.js"></script>
 <script src="src/game/ai.js"></script>
+<script src="src/game/fx.js"></script>
 <script src="src/ui/gamepad.js"></script>
 <script src="src/main.js"></script>
 </body>

@@ -9,8 +9,7 @@ const AREAS=[
 'TTTTTTTTTTTTTTT','Tfffff.HHH..m.T','Tfffff.HHH....T','Tfff.e.....HH.T','T...=====..HH.T','T.HH=...=.....T','..HH=.n.=..c...',
 '====..l.====e==','.......c...=...','THHH..HHH..=HHT','THHH..HHH.e=HHT','T....n.....=..T','T.TT..HH.s.=.TT','Tm.T..HH...TTTT','TTTTTTTTTTTTTTT']},
 {name:'Kurogane’s Fort',at:[2,0],boss:'warlord',map:[
-'TTTTTTGGGTTTTTT','T.###.....###.T','T.#b.......b#.T','T.#.........#.T','T.#....k....#.T','T.#.........#.T','..#b.......b#.T',
-'..####...####.T','......#.#.....T','T.cc.......cc.T','T.cc..e.e...c.T','TTT..........TT','T..s....n...m.T','T.....TTT.....T','TTTTTTTTTTTTTTT']},
+'TTTTTTGGGTTTTTT','T#####...#####T','T#b.........b#T','T#...........#T','T#...........#T','T#.....k.....#T','..b.........b#T','.............#T','.............#T','T#...........#T','T#..e...e....#T','T#...........#T','T..s....n...m.T','T.............T','TTTTTTTTTTTTTTT']},
 {name:'Frozen River',at:[2,1],foes:['archer','shinobi','archer'],map:[
 'TTTTTTTTTTTTTTT','T..TT....HHH..T','T.m.T....HHH.TT','T....e........T','TTT....TT.....T','~~~~==~~~~~==~~','....==...e.==..',
 '....=........=.','~~~~==~~~~~~=~~','~~~~==~~~~~~=~~','T...=....TT..=T','T.HH=..n.....=T','T.HH=====s.===T','TT.....TT.....T','TTTTTTGGGTTTTTT']},
@@ -18,8 +17,7 @@ const AREAS=[
 'TTTTTTTTTTTTTTT','T.HH.HHH.HH.m.T','T.HH.HHH.HH...T','T.......e.....T','T.HHHH.l.HH.HHT','T.HHHH...HH.HHT','.....=====.....',
 '..n..=.c.=..s..','HHH.e=...=e....','HHH..=.HH=.HHHT','T....=.HH=.HHHT','T.HH.=====....T','T.HH...n..cc..T','Tm.....TT.....T','TTTTTTTTTTTTTTT']},
 {name:'Tetsugan’s Temple',at:[0,1],boss:'genkai',map:[
-'TTTTTTGGGTTTTTT','T....l.=.l....T','T.###..=..###.T','T.#....=....#.T','T.#.g..k..g.#.T','T.#.........#.T','T.#.g.....g.#..',
-'T.###.....###..','T....##.##..s..','T.PPP..=...n..T','T.PPP..=..HH..T','T.PPP..=..HH..T','T......=......T','T.m.TT.=.TT...T','TTTTTTTTTTTTTTT']},
+'TTTTTTGGGTTTTTT','T###.l.=.l.###T','T#.....=.....#T','T#...........#T','T#.g...k...g.#T','T#...........#T','T#.............','T#.............','T#..........s..','T#...........#T','T#.g.......g.#T','T.PPP..=...n..T','T.PPP..=..HH..T','T.m....=..HH..T','TTTTTTTTTTTTTTT']},
 {name:'Whispering Bamboo',at:[0,2],foes:['shinobi','shinobi','archer'],map:[
 'TTTTTTTTTTTTTTT','T....T....T.m.T','T.TT.T.TT.T.T.T','T.T....T....T.T','T.T.TTTT.TTTT.T','T...T..e....T.T','TTT.T.TTTT.....',
 'T.....T..e.....','T.TTTTT.TT.TTTT','T.T...e.T.....T','T.T.TTT.T.TTT.T','T...T...n.T...T','TTT.T.TTTTT.TTT','Tm..s.=......TT','TTTTTTGGGTTTTTT']},
@@ -27,8 +25,7 @@ const AREAS=[
 'TTTTTTTTTTTTTTT','THHH.HHHH.HHH.T','THHH.HHHH.HHH.T','TH..........H.T','TH.HH.l.l.HH..T','T..HH..e..HH.HT','...l..l..l..l..',
 '.s=========e===','...l..l..l..l..','T.HHH.cc.HHHH.T','T.HHH.e..HHHH.T','T.....HH....n.T','T.~~~.HH.~~~..T','Tm~~~....~~~mTT','TTTTTTTTTTTTTTT']},
 {name:'Moon Terrace',at:[2,2],boss:'tsukiko',map:[
-'TTTTTTTTTTTTTTT','T~~~~PPPPP~~~~T','T~~~~PPPPP~~~~T','T~~.........~~T','T~~.l.....l.~~T','T~~.........~~T','.......k....~~T',
-'.s=====.....~~T','....~~.l.l..~~T','T...~~.....~~~T','T.n.~~~===~~~~T','T...~~~~=~~~~~T','Tm..........~~T','TT...TTTTT.~~~T','TTTTTTTTTTTTTTT']}];
+'TTTTTTTTTTTTTTT','T~...PPPPP...~T','T~...PPPPP...~T','T~...........~T','T~.l.......l.~T','T~...........~T','.......k.....~T','.s=====......~T','.....l.l.....~T','T............~T','T.n.~~~===~~~~T','T...~~~~=~~~~~T','Tm..........~~T','TT...TTTTT.~~~T','TTTTTTTTTTTTTTT']}];
 const TILE=3,SPAN=15*TILE,REGIONS=[{theme:'meadow',time:'day'},{theme:'snow',time:'evening'},{theme:'bamboo',time:'night'}];
 const origin=i=>[AREAS[i].at[0]*SPAN,(2-AREAS[i].at[1])*SPAN];
 /* block edges are solid except where two consecutive areas meet */

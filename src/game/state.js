@@ -2,7 +2,7 @@
 let gauntlet=WAVES,foe='ronin',demoT=0,mode='demo',step=0,walked=0,duo=false,over=0,freeze=0,shake=0,yaw=.7,off=.7,drag=null,flasks=3,flaskWait=0;
 const set=(f,s,d=0)=>{f.state=s;f.t=0;f.dur=d};
 function spawn(f,x,z,type,hp){const T=TYPES[type]||{};
-  Object.assign(f,{x,z,px:x,pz:z,hp:hp||T.hp||100,max:T.hp||100,sta:100,fx:f.kind?-1:1,fz:0,combo:0,cut:0,queued:false,blockAt:0,aiT:0,ai:null,peer:null,
+  Object.assign(f,{off:false,target:null,lastHp:undefined,flash:0,heal:0,x,z,px:x,pz:z,hp:hp||T.hp||100,max:hp||T.hp||100,sta:100,fx:f.kind?-1:1,fz:0,combo:0,cut:0,queued:false,blockAt:0,aiT:0,ai:null,peer:null,
     skin:type==='hero'?(mode==='demo'?'hero':profile.skin):type,move:null,cd:2,raged:false,head:T.head||0,col:T.col||['#a9121f','#640a1a','#d3333a'],size:T.size||1,boss:!!T.boss,bow:!!T.bow,spd:T.spd||4,dmg:T.dmg||14});
   if(!f.kind)f.max=100;set(f,'idle')}
 function reset(){over=0;clearArrows();clearBossFx();
@@ -20,7 +20,8 @@ let msgT;function say(t,ms){if(mode==='demo')return;const m=$('msg');m.textConte
 function flaskTick(dt){
   const h=F[0];flaskWait-=dt;
   $('flask').hidden=false;
-  $('flask').textContent=`Flask ×${flasks}`+(touch?'':` (${label(binds.heal)})`);
+  const txt=touch?`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2h4v3h-1v2c3 1 3 3 2 4 3 2 4 4 4 6 0 3-3 5-7 5s-7-2-7-5c0-2 1-4 4-6-1-1-1-3 2-4V5h-1z"/></svg><b>${flasks}</b>`:`Flask ×${flasks} (${label(binds.heal)})`;
+  if($('flask').dataset.txt!==txt){$('flask').innerHTML=$('flask').dataset.txt=txt;$('flask').setAttribute('aria-label','Drink flask, '+flasks+' left')}
   if(hit.KeyR&&flasks&&flaskWait<=0&&h.state!=='dead'&&h.hp<h.max){
     flasks--;flaskWait=1;h.hp=Math.min(h.max,h.hp+55);sfx('good');say('Healed',500)}
 }

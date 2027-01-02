@@ -16,10 +16,10 @@ const post=new THREE.Scene(),flat=new THREE.OrthographicCamera(-1,1,1,-1,0,1);po
 const view={w:innerWidth,h:innerHeight,rot:false},touch=matchMedia('(pointer:coarse)').matches;
 function resize(){view.rot=touch&&innerHeight>innerWidth;view.w=view.rot?innerHeight:innerWidth;view.h=view.rot?innerWidth:innerHeight;
   document.body.classList.toggle('rot',view.rot);document.body.classList.toggle('touch',touch);
-  document.documentElement.style.setProperty('--w',view.w+'px');document.documentElement.style.setProperty('--h',view.h+'px');const q=Math.min(devicePixelRatio,1.5),w=view.w*q|0,h=view.h*q|0;R.setPixelRatio(q);R.setSize(view.w,view.h);rt.setSize(w,h);lens.uniforms.px.value.set(1/w,1/h);cam.aspect=view.w/view.h;cam.updateProjectionMatrix()}
+  document.documentElement.style.setProperty('--w',view.w+'px');document.documentElement.style.setProperty('--h',view.h+'px');const q=Math.min(devicePixelRatio,touch?1:1.5),w=view.w*q|0,h=view.h*q|0;R.setPixelRatio(q);R.setSize(view.w,view.h);rt.setSize(w,h);lens.uniforms.px.value.set(1/w,1/h);cam.aspect=view.w/view.h;cam.updateProjectionMatrix()}
 onresize=resize;resize();
 const hemi=new THREE.HemisphereLight('#ffe9d6','#5a3550',.72);scene.add(hemi);
 const sun=new THREE.DirectionalLight('#ffdcb8',.68);sun.position.set(11,13,5);sun.castShadow=true;
-Object.assign(sun.shadow.camera,{left:-24,right:24,top:24,bottom:-24});sun.shadow.mapSize.set(3072,3072);sun.shadow.radius=3;sun.shadow.bias=-.0008;scene.add(sun);
+Object.assign(sun.shadow.camera,{left:-24,right:24,top:24,bottom:-24});sun.shadow.mapSize.setScalar(matchMedia('(pointer:coarse)').matches?1024:3072);sun.shadow.radius=3;sun.shadow.bias=-.0008;scene.add(sun);
 const floor=(m,y)=>{const f=new THREE.Mesh(new THREE.PlaneGeometry(200,200),m);f.rotation.x=-Math.PI/2;f.position.y=y;f.receiveShadow=true;scene.add(f)};
 const sky=new THREE.MeshBasicMaterial({color:'#c5a182'});floor(sky,-.02);floor(new THREE.ShadowMaterial({color:'#2b1420',opacity:.42}),0);

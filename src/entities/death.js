@@ -15,5 +15,6 @@ function dying(g,f,t){
       let X=x,Y=y,c=0;if(q>0){if(q>.75)continue;X=Math.round(x+q*(18+30*r)+Math.sin(q*9+r*6)*3);Y=Math.round(y-q*(20+34*r));c=Math.min(1,q*4)}
       if(X<0||X>95||Y<0||Y>71)continue;const j=(Y*96+X)*4;b[j]=a[i]+(196-a[i])*c;b[j+1]=a[i+1]*(1-c)+26*c;b[j+2]=a[i+2]*(1-c)+38*c;b[j+3]=255}
     g.putImageData(o,0,0)}
-  if(p>.55){katana(f.layer.getContext('2d',{willReadFrequently:true}),68,42,0,1,1);g.drawImage(f.layer,0,0)}
+  if(p>.55&&f.bow){g.lineWidth=2;g.strokeStyle='#7a4a24';g.beginPath();g.moveTo(58,68);g.quadraticCurveTo(73,57,88,68);g.stroke();g.lineWidth=1;g.strokeStyle='#e8dcc0';g.beginPath();g.moveTo(58,68);g.lineTo(88,68);g.stroke()}
+  else if(p>.55){(f.skin==='genkai'?staff:f.skin==='tsukiko'?naginata:katana)(f.layer.getContext('2d',{willReadFrequently:true}),68,42,0,1,1);g.drawImage(f.layer,0,0)}
 }
